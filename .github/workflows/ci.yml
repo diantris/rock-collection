@@ -1,6 +1,6 @@
 # ci.yml - Tests every pull request and push; after a push to master passes, publishes the two images the cloud VM
 # runs (ghcr.io/diantris/rock-collection-api and -frontend, :latest). The VM's deploy/update.sh pulls them within
-# 5 minutes, so a merge goes live by itself (deploy/README.md).
+# 30 minutes, so a merge goes live by itself (deploy/README.md).
 name: CI
 
 on:

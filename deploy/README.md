@@ -5,7 +5,7 @@ The private app runs on one small **e2-micro** VM in Google Cloud's always-free 
 ## How it fits together
 
 - **Updates are automatic.** When something is merged to `master`, GitHub Actions (`.github/workflows/ci.yml`) runs the tests. If they pass, it publishes two images to GitHub's container registry: `ghcr.io/diantris/rock-collection-api` and `ghcr.io/diantris/rock-collection-frontend`.
-  - Every 5 minutes the VM runs `update.sh` (by cron), which pulls new images and changed files from this repo and restarts whatever changed.
+  - Every 30 minutes the VM runs `update.sh` (by cron), which pulls new images and changed files from this repo and restarts whatever changed.
   - A merge is live about 10 minutes later. The VM never builds anything.
 - **Three containers** (`docker-compose.yml`):
   - **Postgres**;
@@ -164,7 +164,7 @@ Remove the token from the PC: delete the value after `GITHUB_TOKEN=` in the repo
   gcloud compute firewall-rules update rock-collection-web --source-ranges=NEW_IP/32
   gcloud compute firewall-rules update default-allow-ssh --source-ranges=NEW_IP/32,35.235.240.0/20
   ```
-- **Publishing says the token is wrong or expired:** fine-grained tokens expire. Make a new one (step 7) and put it in `.env` on the VM (`nano ~/rock-collection/deploy/.env`). It applies within 5 minutes.
+- **Publishing says the token is wrong or expired:** fine-grained tokens expire. Make a new one (step 7) and put it in `.env` on the VM (`nano ~/rock-collection/deploy/.env`). It applies within 30 minutes (or straight away with `sh ~/rock-collection/deploy/update.sh`).
 - **Logs:**
   - `docker compose logs -f api` (from `~/rock-collection/deploy`);
   - the cron jobs: `journalctl -t rock-collection`.
