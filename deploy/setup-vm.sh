@@ -37,7 +37,7 @@ fi
 cat > /etc/cron.d/rock-collection <<CRON
 @reboot $OWNER sleep 30 && sh $DIR/duckdns.sh 2>&1 | logger -t rock-collection
 */5 * * * * $OWNER sh $DIR/duckdns.sh 2>&1 | logger -t rock-collection
-*/5 * * * * $OWNER flock -n /tmp/rock-collection-update.lock sh $DIR/update.sh 2>&1 | logger -t rock-collection
+*/30 * * * * $OWNER flock -n /tmp/rock-collection-update.lock sh $DIR/update.sh 2>&1 | logger -t rock-collection
 30 3 * * * $OWNER sh $DIR/backup.sh 2>&1 | logger -t rock-collection
 CRON
 

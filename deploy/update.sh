@@ -1,5 +1,5 @@
 #!/bin/sh
-# update.sh - Keeps the VM on the latest version (cron, every 5 minutes; setup-vm.sh): takes this repo's newest
+# update.sh - Keeps the VM on the latest version (cron, every 30 minutes; setup-vm.sh): takes this repo's newest
 # deploy files from master, pulls the images CI published, and recreates only the containers whose image or settings
 # (docker-compose.yml, .env) changed. Flyway updates the database when the API starts. Prints nothing when nothing
 # changed; deploys show up in `journalctl -t rock-collection`.

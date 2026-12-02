@@ -65,7 +65,7 @@ corepack yarn test:e2e                     # Playwright tests (full stack must b
 
 ## Tests and deployment
 
-Every pull request runs the backend tests, the frontend typecheck and build, and builds both Docker images ([ci.yml](.github/workflows/ci.yml)). A merge to `master` publishes the images, and the VM picks them up within five minutes. [deploy/README.md](deploy/README.md) is the step-by-step guide to setting up such a VM.
+Every pull request runs the backend tests, the frontend typecheck and build, and builds both Docker images ([ci.yml](.github/workflows/ci.yml)). A merge to `master` publishes the images, and the VM picks them up within 30 minutes. [deploy/README.md](deploy/README.md) is the step-by-step guide to setting up such a VM.
 
 The app has no login: it's meant to be reachable only from trusted addresses (a firewall rule), so don't expose it to the internet as it is.
 
